@@ -1,0 +1,86 @@
+# Development Docker Compose configuration
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: fno_postgres_dev
+    environment:
+      POSTGRES_DB: fno_trading_dev
+      POSTGRES_USER: fno_user
+      POSTGRES_PASSWORD: fno_password
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    networks:
+      - fno_dev_network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: fno_redis_dev
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_dev_data:/data
+    networks:
+      - fno_dev_network
+    command: redis-server --appendonly yes
+
+  # Backend API (Development mode with hot reload)
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: fno_backend_dev
+    environment:
+      - DATABASE_URL=postgresql://fno_user:fno_password@postgres:5432/fno_trading_dev
+      - REDIS_URL=redis://redis:6379/0
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - DEBUG=True
+      - LOG_LEVEL=DEBUG
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./backend:/app/backend
+      - ./logs:/app/logs
+      - ./data:/app/data
+      - ./models:/app/models
+    networks:
+      - fno_dev_network
+    depends_on:
+      - postgres
+      - redis
+    command: python -m uvicorn backend.api.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Frontend (Development mode)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../Dockerfile.frontend.dev
+    container_name: fno_frontend_dev
+    environment:
+      - REACT_APP_API_URL=http://localhost:8001
+      - REACT_APP_WS_URL=ws://localhost:8001/ws
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+    networks:
+      - fno_dev_network
+    depends_on:
+      - backend
+
+volumes:
+  postgres_dev_data:
+    driver: local
+  redis_dev_data:
+    driver: local
+
+networks:
+  fno_dev_network:
+    driver: bridge
