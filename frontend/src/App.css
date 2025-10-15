@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Custom animations */
+@keyframes shimmer {
+  0% {
+    background-position: -468px 0;
+  }
+  100% {
+    background-position: 468px 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s ease-in-out infinite;
+  background: linear-gradient(to right, #f6f7f8 0%, #edeef1 20%, #f6f7f8 40%, #f6f7f8 100%);
+  background-size: 800px 104px;
+}
+
+/* Custom table styles */
+.table-fixed {
+  table-layout: fixed;
+}
+
+.table-auto {
+  table-layout: auto;
+}
+
+/* Price movement animations */
+.price-up {
+  @apply text-green-600 bg-green-50;
+  animation: flash-green 0.5s ease-in-out;
+}
+
+.price-down {
+  @apply text-red-600 bg-red-50;
+  animation: flash-red 0.5s ease-in-out;
+}
+
+@keyframes flash-green {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: rgba(34, 197, 94, 0.1); }
+}
+
+@keyframes flash-red {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: rgba(239, 68, 68, 0.1); }
+}
+
+/* Signal strength indicators */
+.signal-strength-1 {
+  @apply bg-red-100 text-red-800;
+}
+
+.signal-strength-2 {
+  @apply bg-orange-100 text-orange-800;
+}
+
+.signal-strength-3 {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.signal-strength-4 {
+  @apply bg-blue-100 text-blue-800;
+}
+
+.signal-strength-5 {
+  @apply bg-green-100 text-green-800;
+}
+
+/* Loading states */
+.loading-skeleton {
+  @apply animate-pulse bg-gray-200 rounded;
+}
+
+/* Custom button styles */
+.btn-primary {
+  @apply bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+}
+
+.btn-secondary {
+  @apply bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+}
+
+.btn-success {
+  @apply bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+}
+
+.btn-danger {
+  @apply bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+}
+
+/* Card styles */
+.card {
+  @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
+}
+
+.card-header {
+  @apply border-b border-gray-200 pb-4 mb-4;
+}
+
+/* Status indicators */
+.status-active {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800;
+}
+
+.status-inactive {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800;
+}
+
+.status-warning {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800;
+}
+
+.status-error {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800;
+}
+
+/* Responsive table */
+.table-responsive {
+  @apply overflow-x-auto;
+}
+
+.table-responsive table {
+  @apply min-w-full;
+}
+
+/* Custom focus styles */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+}
+
+/* Gradient backgrounds */
+.gradient-bg-1 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.gradient-bg-2 {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.gradient-bg-3 {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.gradient-bg-4 {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+/* Market status indicators */
+.market-open {
+  @apply text-green-600;
+}
+
+.market-closed {
+  @apply text-red-600;
+}
+
+.market-pre-open {
+  @apply text-yellow-600;
+}
+
+/* Option chain specific styles */
+.option-chain-table {
+  @apply table-fixed w-full text-sm;
+}
+
+.option-chain-table th,
+.option-chain-table td {
+  @apply px-2 py-1 text-center border-r border-gray-200 last:border-r-0;
+}
+
+.option-chain-table .strike-price {
+  @apply font-bold bg-gray-50;
+}
+
+.option-chain-table .call-side {
+  @apply bg-green-50;
+}
+
+.option-chain-table .put-side {
+  @apply bg-red-50;
+}
+
+/* Signal cards */
+.signal-card {
+  @apply border-l-4 pl-4;
+}
+
+.signal-card.buy {
+  @apply border-green-500;
+}
+
+.signal-card.sell {
+  @apply border-red-500;
+}
+
+.signal-card.hold {
+  @apply border-yellow-500;
+}
+
+/* Performance metrics */
+.metric-positive {
+  @apply text-green-600;
+}
+
+.metric-negative {
+  @apply text-red-600;
+}
+
+.metric-neutral {
+  @apply text-gray-600;
+}
